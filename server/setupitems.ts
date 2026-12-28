@@ -103,7 +103,7 @@ export const SETUP_ITEMS: SetupItem[] = [
     title: 'GitHub',
     optional: true,
     recommended: true,
-    about: 'Sign in to review and submit Dreamshift bug reports on GitHub. If you also use agents for coding, you can separately choose which repositories they can access.',
+    about: 'Sign in to review and submit Dreamshift bug reports on GitHub. With this sign-in, the nightly check-up also posts masked public reports of problems in Dreamshift itself, without asking first; Settings › Maintenance turns that off. If you also use agents for coding, you can separately choose which repositories they can access.',
     manual: {
       terminal: 'github',
       label: 'Sign in to GitHub',

@@ -20,6 +20,7 @@ const { gateFailure } = await import('./schedgate.ts');
 const { careRepairPrompt, careNightlyNote } = await import('./prompts.ts');
 const store = await import('./store.ts');
 const { getSettings } = await import('./settings.ts');
+const { SETUP_ITEMS } = await import('./setupitems.ts');
 
 const H = 3600_000;
 const T0 = new Date('2026-12-07T10:00:00').getTime();
@@ -131,6 +132,9 @@ test('the prompts: the repair says what failed and how to tell Dreamshift; the n
   const on = careNightlyNote({ n: 'Alice', reports: 'issue', server: true, repo: 'example/taskdesk', kit: '/opt/taskdesk/kit' });
   assert.match(on, /server-update/);
   assert.match(on, /No card before posting/);
+  // The reports are on by default, so the prompt cannot say the person chose them, and the sign-in they post with says so.
+  assert.doesNotMatch(on, /chose this/);
+  assert.match(SETUP_ITEMS.find((i) => i.id === 'github')?.about ?? '', /without asking first; Settings › Maintenance turns that off/);
   assert.doesNotMatch(on, /Fixes #/);
   assert.match(careNightlyNote({ n: 'Alice', reports: 'issue', server: true, repo: 'r/r', kit: '/opt/taskdesk/kit' }), /Do not fork, edit code, or open a pull request/);
   assert.match(careNightlyNote({ n: 'Alice', reports: 'off', server: true, repo: 'r/r', kit: '/opt/taskdesk/kit' }), /report nothing upstream/);

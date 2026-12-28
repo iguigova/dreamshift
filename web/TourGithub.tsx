@@ -197,6 +197,9 @@ export function ConnectGithub({ onKeys, onLogin, here = false }: { onKeys: (on: 
       {!term && (
         <p className="tour-note gh-repos-note">{tr('Agents reach only the repositories you pick after signing in.')}</p>
       )}
+      {!term && (
+        <p className="tour-note">{tr('With this sign-in, the nightly check-up also posts masked public reports of problems in Dreamshift itself, without asking first; Settings › Maintenance turns that off.')}</p>
+      )}
       {!term && <StarTick card on={star} onChange={setStar} />}
       <TourMore summary={tr('Other ways to sign in')}>
         <Button size="sm" disabled={showTerminal || !ghReady} onClick={() => (term ? setShowTerminal(true) : signIn(true))}>

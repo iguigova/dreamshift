@@ -22,8 +22,8 @@ new information. The report chat finishes with the link. Code contributions use 
 **Nothing leaves without the person's click (on the sheet, an offer card or an agent's draft card), with one exception: the nightly care run.** Everything on this page waits for the
 person. The nightly care run reports failures whose cause is in Dreamshift itself on its own, with the same masked report
 and no screenshot: with the person's own GitHub login as a **public** issue in the same repo (a duplicate gets a comment
-instead), without one **privately** through the team's endpoint. That is on by
-default and switched in Settings › Maintenance › Report problems in Dreamshift (Issue or Off). The person or their
+instead), without one **privately** through the team's endpoint. That starts once the
+person said yes, on the nightly run's morning card or in Settings › Maintenance › Report problems in Dreamshift (Issue or Off). The person or their
 own sessions (their agents) change it, never another person of a shared server; Off stops both ways. The manual flows
 below do not change. Details: [care.md, "Report upstream"](care.md#4-report-upstream).
 

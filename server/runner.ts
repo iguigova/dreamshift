@@ -7,7 +7,7 @@ import { SESSION_FILE_CAP, capOutput, endProcess, runCapped } from './capout.ts'
 import { codexRewindPoint, compactCodexThread, compactRequest, forkCodexThread, lastCodexTurn, readCodexContext, revertCodexThread } from './codexcontext.ts';
 import { BRIEF_TITLE_SYSTEM, briefTitlePrompt, cleanTitle, mayRetitle, parseBriefTitle } from './firsttitle.ts';
 import { closeOpenBugOffers, notABug, offerReport, reportRepo } from './bugreport.ts';
-import { REPAIR_WAIT_MS, addFailure, careForJob, jobRanFine, loadCare, queueRepair, queuedRepairs, saveCare, setRepair, wantsRepair, withCare, type FailureInput } from './care.ts';
+import { REPAIR_WAIT_MS, addFailure, careForJob, jobRanFine, loadCare, queueRepair, queuedRepairs, reportsNow, saveCare, setRepair, wantsRepair, withCare, type FailureInput } from './care.ts';
 import { isRetroJob, nightSignals, nightWork, nightlyOffHere, retroKit } from './retro.ts';
 import { openModel } from './openmodels.ts';
 import { activity, backToBotsRow, type By as ActBy } from './activity.ts';
@@ -9418,7 +9418,7 @@ function startRun(taskId: string, job: WorkflowJob, gateNote: string) {
   const fresh = (!!job.fresh || !!t.bot) && !t.incognito;
   let prompt = job.prompt + gateNote + quietNote(ownerName(t), getSettings(t.owner ?? null).quietFyi);
   // The nightly retro job is the nightly care run too (docs/care.md): its care steps go along, for the job's owner.
-  const care = isRetroJob(job.prompt) && careForJob(job.prompt, t.owner ?? null) ? careNightlyNote({ n: ownerName(t), reports: getSettings(t.owner ?? null).careReports, server: isServer(), repo: reportRepo(), kit: retroKit() }) : '';
+  const care = isRetroJob(job.prompt) && careForJob(job.prompt, t.owner ?? null) ? careNightlyNote({ n: ownerName(t), reports: reportsNow(getSettings(t.owner ?? null)), server: isServer(), repo: reportRepo(), kit: retroKit() }) : '';
   prompt += care;
   if (fresh) {
     // The first message is the same every run (the prompt cache holds it); the gate's output goes to run_input.

@@ -5,7 +5,7 @@
   "1 chat works": "1 chat trabajando",
   "5 hours": "5 horas",
   "a day, before → since 3 Dec": "al día, antes → desde el 3 dic",
-  "A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one (default)": "Un issue de GitHub para cada problema en el propio Dreamshift, enmascarado, tras buscar si ya existe (por defecto)",
+  "A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one": "Un issue de GitHub para cada problema en el propio Dreamshift, enmascarado, tras buscar si ya existe",
   "A login or connector broke, a Bot is handed over to you": "Falló un inicio de sesión o un conector, o se te traspasa un Bot",
   "A long chat pays mostly for reading and writing its prompt cache, not for the answers.": "Un chat largo paga sobre todo por leer y escribir su caché de prompts, no por las respuestas.",
   "A machine the server reaches with SSH (key login, an alias from its ~/.ssh/config or user@host), with an AI CLI installed and signed in. Dreamshift checks it right away.": "Una máquina a la que el servidor llega por SSH (acceso con clave, un alias de su ~/.ssh/config o user@host), con una CLI de IA instalada y con sesión iniciada. Dreamshift la comprueba enseguida.",

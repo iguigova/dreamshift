@@ -80,12 +80,14 @@ chat's nightly job, and it runs again once that ends.
 ## 4. Report upstream
 
 When the cause of a failure is in Dreamshift itself (its code, prompts, kit or an update; not the person's own job or
-script, not a service outside), the nightly run reports it to the Dreamshift project, **on by default**, without a click.
+script, not a service outside), the nightly run reports it to the Dreamshift project without a click, **once the person said yes**.
 This is the one exception to "nothing leaves without a click" ([bug-reports.md](bug-reports.md)); the manual flows stay as they are.
 
 **In short** (the summaries in [bug-reports.md](bug-reports.md) and [security-model.md](security-model.md) point here):
 
-- **Default:** on (`issue`) for every person, on servers and computers alike.
+- **Default:** nothing goes out until the person chose, on servers and computers alike. The nightly run asks on its morning
+  card when it finds such a failure; Settings › Maintenance shows neither Issue nor Off picked until then (`ask` in
+  `GET /api/care`). The choice is kept apart from the value (`careReportsChosen`), since every save writes the value.
 - **What goes without a click:** only the nightly care run's reports of failures whose cause is in Dreamshift itself. The
   immediate repair turns report nothing (they only mark the cause for the nightly run). Report a bug (⇧Q), the offer
   cards and an agent's draft card still wait for the person's click.
@@ -105,7 +107,7 @@ Setting **Report problems in Dreamshift** (`careReports`, each person's own):
 
 | Value | What happens |
 | --- | --- |
-| `issue` (default) | With a GitHub login: searches open and closed issues and PRs of `dreamshiftdev/dreamshift` (`TASKDESK_REPORT_REPO`) for the same problem; comments there with what is new, else opens one issue by the bug template: what happened, steps, versions, the masked error and trail, the suspected cause with file:line, a suggested fix. Without a GitHub login: the private report endpoint (`TASKDESK_REPORT_URL`, `POST /api/care/failures/<id>/send`). At most 3 new issues a night, one per cause. |
+| `issue` | With a GitHub login: searches open and closed issues and PRs of `dreamshiftdev/dreamshift` (`TASKDESK_REPORT_REPO`) for the same problem; comments there with what is new, else opens one issue by the bug template: what happened, steps, versions, the masked error and trail, the suspected cause with file:line, a suggested fix. Without a GitHub login: the private report endpoint (`TASKDESK_REPORT_URL`, `POST /api/care/failures/<id>/send`). At most 3 new issues a night, one per cause. |
 | `off` | Nothing leaves by itself. Report a bug (⇧Q) and the offer cards still work. |
 
 Existing `issue+pr` settings are treated as `issue`.

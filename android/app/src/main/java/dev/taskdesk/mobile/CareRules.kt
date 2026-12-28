@@ -65,7 +65,7 @@ object CareRules {
 
     /** id, label, tip; the web's REPORT_CHOICES. Label and tip in the app's language (a getter: they follow a change). */
     val reports: List<Triple<String, String, String>> get() = listOf(
-        Triple("issue", tr("Issue"), tr("A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one (default)")),
+        Triple("issue", tr("Issue"), tr("A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one")),
         Triple("off", tr("Off"), tr("Nothing leaves by itself; Report a bug still works")),
     )
 

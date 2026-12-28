@@ -8,7 +8,7 @@
 //   3. Nightly care: the nightly retro job (retro.ts) also checks updates, sweeps the failure log and reports
 //      upstream (`careNightlyNote`, added when the run starts).
 //   4. Upstream reports: failures whose cause is in Dreamshift itself become a GitHub issue in the Dreamshift repo
-//      (setting `careReports`: `issue` by default, or `off`); without a GitHub login the private report
+//      (setting `careReports`: `issue` or `off`, nothing until the person chose); without a GitHub login the private report
 //      endpoint (bugreport.ts). Masked like every bug report.
 // The pure parts are tested in care.test.ts.
 import fs from 'node:fs';
@@ -20,9 +20,14 @@ import { writeFileAtomic } from '../kit/lib/writeatomic.cjs';
 
 export type CareReports = 'issue' | 'off';
 // Accept issue+pr from older clients through at least June 2027, as issue-only.
-export const CARE_REPORTS = ['issue', 'issue+pr', 'off'] as const;
-/** The upstream report setting; anything unknown is the default, `issue`. */
+// `ask` takes the choice back (Undo of the first pick).
+export const CARE_REPORTS = ['issue', 'issue+pr', 'off', 'ask'] as const;
+/** The upstream report setting; anything unknown is `issue`, which sends nothing until the person chose it (`reportsNow`). */
 export const careReportsOf = (v: unknown): CareReports => (v === 'off' ? v : 'issue');
+
+/** What the nightly run may do now. Every save of the settings writes `careReports`, so a stored `issue` alone does not
+ *  show that the person chose it: until `careReportsChosen` is set, the run asks and sends nothing. */
+export const reportsNow = (s: { careReports: CareReports; careReportsChosen: boolean }): CareReports | 'ask' => (s.careReports === 'issue' && !s.careReportsChosen ? 'ask' : s.careReports);
 
 export type FailureKind = 'run-failed' | 'gate-error' | 'gate-timeout' | 'paused' | 'stuck' | 'turn-error';
 export type Cause = 'taskdesk' | 'own' | 'outside' | 'unknown';

@@ -32,7 +32,7 @@
   "Waiting to send": "En attente d’envoi",
   "Refused": "Refusé",
   "Issue": "Issue",
-  "A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one (default)": "Une issue GitHub pour chaque problème dans Dreamshift même, masquée, après recherche d’un doublon (par défaut)",
+  "A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one": "Une issue GitHub pour chaque problème dans Dreamshift même, masquée, après recherche d’un doublon",
   "Off": "Désactivé",
   "Nothing leaves by itself; Report a bug still works": "Rien ne part automatiquement ; « Signaler un bug » fonctionne toujours",
   "Run failed": "Échec de l’exécution",

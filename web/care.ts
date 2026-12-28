@@ -3,7 +3,8 @@ import type { UpdateChannel, VersionInfo } from "./api.ts";
 import { t as tr } from "./i18n.ts";
 import { agoText } from "./ago.ts";
 
-export type CareReports = "issue" | "off";
+/** `ask`: the person has not chosen yet, so neither choice is picked and a click on either one counts. */
+export type CareReports = "issue" | "off" | "ask";
 export type CareFailure = {
   id: string;
   at: number;
@@ -44,7 +45,7 @@ export const channelName = (c?: string): string => CHANNEL_CHOICES.find((x) => x
 
 // English here; the page translates label and tip at render.
 export const REPORT_CHOICES: { id: CareReports; label: string; tip: string }[] = [
-  { id: "issue", label: "Issue", tip: "A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one (default)" }, // i18n-ignore
+  { id: "issue", label: "Issue", tip: "A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one" }, // i18n-ignore
   { id: "off", label: "Off", tip: "Nothing leaves by itself; Report a bug (⇧Q) still works" }, // i18n-ignore
 ];
 

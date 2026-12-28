@@ -64,7 +64,7 @@ enum CareRules {
     struct Line: Equatable, Decodable { var text: String; var warn: Bool }
 
     static var reports: [(id: String, label: String, tip: String)] { [
-        ("issue", tr("Issue"), tr("A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one (default)")),
+        ("issue", tr("Issue"), tr("A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one")),
         ("off", tr("Off"), tr("Nothing leaves by itself; Report a bug still works")),
     ] }
 

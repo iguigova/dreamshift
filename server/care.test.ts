@@ -19,16 +19,18 @@ const care = await import('./care.ts');
 const { gateFailure } = await import('./schedgate.ts');
 const { careRepairPrompt, careNightlyNote } = await import('./prompts.ts');
 const store = await import('./store.ts');
-const { getSettings } = await import('./settings.ts');
+const { getSettings, saveSettings } = await import('./settings.ts');
 
 const H = 3600_000;
 const T0 = new Date('2026-12-07T10:00:00').getTime();
 const empty = (): import('./care.ts').CareFile => ({ failures: [], repairs: {} });
 
-test('defaults: repairs on, upstream reports as an issue', () => {
+test('defaults: repairs on, upstream reports wait for the choice', () => {
   const s = getSettings(null);
   assert.equal(s.careRepair, true);
-  assert.equal(s.careReports, 'issue');
+  assert.equal(care.reportsNow(s), 'ask');
+  assert.equal(care.reportsNow({ careReports: 'issue', careReportsChosen: true }), 'issue');
+  assert.equal(care.reportsNow({ careReports: 'off', careReportsChosen: false }), 'off', 'an Off from before stays off');
   assert.equal(care.careReportsOf('issue+pr'), 'issue');
   assert.equal(care.careReportsOf('off'), 'off');
   assert.equal(care.careReportsOf('nonsense'), 'issue');
@@ -134,6 +136,9 @@ test('the prompts: the repair says what failed and how to tell Dreamshift; the n
   assert.doesNotMatch(on, /Fixes #/);
   assert.match(careNightlyNote({ n: 'Alice', reports: 'issue', server: true, repo: 'r/r', kit: '/opt/taskdesk/kit' }), /Do not fork, edit code, or open a pull request/);
   assert.match(careNightlyNote({ n: 'Alice', reports: 'off', server: true, repo: 'r/r', kit: '/opt/taskdesk/kit' }), /report nothing upstream/);
+  const ask = careNightlyNote({ n: 'Alice', reports: 'ask', server: true, repo: 'r/r', kit: '/opt/taskdesk/kit' });
+  assert.match(ask, /has not chosen yet: report nothing upstream/);
+  assert.doesNotMatch(ask, /No card before posting|\/send/);
   const mac = careNightlyNote({ n: 'Alice', reports: 'issue', server: false, repo: 'r/r', kit: '/Users/x/.taskdesk/app/kit' });
   assert.match(mac, /update-mac\.sh --now/);
   assert.match(mac, /read every \/opt\/taskdesk\/kit path/);
@@ -148,12 +153,19 @@ test('the API: status with the defaults, settings by person or own agent, failur
   const call = (ctx: unknown, method: string, p: string, body?: Record<string, unknown>) => callApi(ctx as never, method as never, p, body);
   const st = (await call(person, 'GET', '/api/care')) as { status: number; body: { settings: { repair: boolean; reports: string }; failures: { id: string }[]; nightly: { available: boolean } } };
   assert.equal(st.status, 200);
-  assert.deepEqual(st.body.settings, { repair: true, reports: 'issue' });
+  assert.deepEqual(st.body.settings, { repair: true, reports: 'ask' });
   assert.equal(st.body.failures.length, 1);
   const id = st.body.failures[0].id;
+  // Saving another setting writes careReports too; that is no choice, so still nothing goes out.
+  saveSettings({ quietFyi: true }, null);
+  const early = (await call(agent, 'POST', `/api/care/failures/${id}/send`)) as { status: number };
+  assert.equal(early.status, 403, 'nothing leaves before the person chose');
   const byAgent = (await call(agent, 'POST', '/api/care/settings', { reports: 'off', nightly: true })) as { status: number; body: { settings: { repair: boolean; reports: string }; nightly: { on: boolean } } };
   assert.equal(byAgent.status, 200, 'a session/agent can change its person\'s Care settings');
   assert.equal(byAgent.body.settings.reports, 'off');
+  assert.equal(getSettings(null).careReportsChosen, true, 'Off as the first pick is a choice too');
+  const undone = (await call(person, 'POST', '/api/care/settings', { reports: 'ask' })) as { body: { settings: { reports: string } } };
+  assert.equal(undone.body.settings.reports, 'ask', 'Undo takes the first pick back');
   assert.equal(byAgent.body.nightly.on, true);
   const set = (await call(person, 'POST', '/api/care/settings', { reports: 'issue+pr', repair: false })) as { status: number; body: { settings: { repair: boolean; reports: string } } };
   assert.deepEqual(set.body.settings, { repair: false, reports: 'issue' });

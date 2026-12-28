@@ -199,7 +199,7 @@ export const DE_SETTINGS: Record<string, string> = {
   "Tested builds a few days before stable": "Getestete Versionen, ein paar Tage vor Stable",
   "Every change as it is merged, for the people who build Dreamshift": "Jede Änderung, sobald sie gemergt ist, für alle, die Dreamshift bauen",
   "Issue": "Issue",
-  "A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one (default)": "Ein GitHub-Issue für jedes Problem in Dreamshift selbst, maskiert, nach einer Suche nach demselben (Standard)",
+  "A GitHub issue for each problem in Dreamshift itself, masked, after a search for the same one": "Ein GitHub-Issue für jedes Problem in Dreamshift selbst, maskiert, nach einer Suche nach demselben",
   "Off": "Aus",
   "Nothing leaves by itself; Report a bug (⇧Q) still works": "Nichts geht von selbst raus; Fehler melden (⇧Q) funktioniert weiter",
   "Run failed": "Lauf fehlgeschlagen",

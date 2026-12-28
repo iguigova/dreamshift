@@ -43,7 +43,7 @@ When a server can run commands on your Mac (`run_on_mac`, Mac as a place), the M
 
 ## Website logins and payment cards
 
-Dreamshift's own vaults ([passwords.md](passwords.md)) are the default; 1Password, Bitwarden (or Vaultwarden) and KeePassXC work the same way ([logins.md](logins.md)). Agents never see passwords, one-time codes or card numbers. Dreamshift types them into the page itself (`login_fill`, `login_otp`, `card_fill`), only on the item's own site, and checks the page's address again just before it types.
+Dreamshift's own vaults ([passwords.md](passwords.md)) are the default; 1Password, Bitwarden (or Vaultwarden) and KeePassXC work the same way ([logins.md](logins.md)). Agents are never handed passwords, one-time codes or card numbers. Dreamshift types them into the page itself (`login_fill`, `login_otp`, `card_fill`), only on the item's own site, and checks the page's address again just before it types. The agent still drives that page, and a script it runs there can change a value and read it: treat a login or card an agent may fill as one it could learn if it tried ([logins.md](logins.md)).
 
 - **Free vaults:** a vault key (for 1Password a service-account token) that only the service can read. Fills from these vaults need no approval.
 - **On-request vaults:** the token is sealed to your devices' keys: the Secure Enclave key of your phone or your Mac, or the desktop app's key on a Windows PC or a Linux desktop. The server cannot open it. Each use needs your approval on one of them for that chat and site (Face ID, Touch ID, Windows Hello, or the desktop app's confirmation); the opened items stay in memory only, for at most 2 hours.

@@ -5,7 +5,7 @@ Dreamshift's own vaults are the default way now (docs/passwords.md); they plug i
 
 Agents sign in to websites with logins from the person's 1Password, in the server browser and in the person's own
 Chrome on their computer (`browser_mac` through the Dreamshift extension). Dreamshift types the username, password and
-one-time code into the form of the agent's own tab; the agent never sees them. This is the
+one-time code into the form of the agent's own tab; the agent is never handed them. This is the
 way to give agents website logins (the server browser loads no password manager extension).
 
 Code: `server/sitelogins.ts` (tiers, approvals, the in-memory secrets), `server/loginflow.ts` (what the tools do),

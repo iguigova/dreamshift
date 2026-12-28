@@ -125,7 +125,7 @@ the commands to run, and a done card with a summary, screenshots and one-click n
 chat, `1–9` pick an option, `E` archive, `→` next chat, `⌘K` for everything.
 
 **Agents that finish real work.** Each agent has its own browser with your saved sign-ins. Logins and payment cards
-come from your password manager (Dreamshift's own vaults, 1Password, Bitwarden or KeePassXC), approved by you with your fingerprint or face; the agent never sees the secret. SMS codes from
+come from your password manager (Dreamshift's own vaults, 1Password, Bitwarden or KeePassXC), approved by you with your fingerprint or face. Dreamshift fills the form and removes the password from what the agent reads, but treat a login or card an agent may fill as one it could learn if it tried ([docs/logins.md](docs/logins.md)). SMS codes from
 your phone, mail and calendar that stay locked until you approve, MCP connectors, commands on your computer, a
 terminal in every chat.
 

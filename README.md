@@ -2,8 +2,8 @@
 
 The thread view of the Inbox shows a picture whose `height` or `width` is left empty (`<img width="600" height="">`), and still removes tracking pixels and hidden images.
 
-- **Fix:** branch [`mail-image-empty-size`](https://github.com/iguigova/dreamshift/tree/mail-image-empty-size), commit `69e231b3`
-- **Compared with:** `master` at `f9684bf7`
+- **Fix:** branch [`mail-image-empty-size`](https://github.com/iguigova/dreamshift/tree/mail-image-empty-size), commit `e3c198fa`, for [issue #8916](https://github.com/dreamshiftdev/dreamshift/issues/8916)
+- **Compared with:** `master` at `6d4578aa`
 - **Run on:** 2026-12-29, Linux, Node 22.21.1, Chrome 159
 
 ## Setup
@@ -38,10 +38,10 @@ Each instance held two mails:
 
 ## Checks
 
-- The new test in `web/mailview.test.ts` fails with the rule from `master` and passes with the fix.
+- The new test in `web/mailview.test.ts` fails with the rule from `master` and passes with the fix. It also fails with each of five broken versions of the rule.
 - `pnpm typecheck`, `pnpm design:check`, `pnpm licenses:check`, the parity check and the private data scan pass.
-- The full test suite ran in two shards: 9,037 tests, 9,023 passed, 0 failed, 14 skipped by the suite itself.
-- The server-mode tests ran in two shards: 3,695 tests, 3,682 passed, 0 failed, 13 skipped. `scripts/smoke-server.sh` passes.
+- The full test suite ran in two shards: 9,041 tests, 9,027 passed, 0 failed, 14 skipped by the suite itself.
+- The server-mode tests ran in four shards: 3,695 tests, 3,682 passed, 0 failed, 13 skipped. `scripts/smoke-server.sh` passes.
 
 ## Not covered
 

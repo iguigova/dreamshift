@@ -41,6 +41,7 @@ Each instance held two mails:
 - The new test in `web/mailview.test.ts` fails with the rule from `master` and passes with the fix.
 - `pnpm typecheck`, `pnpm design:check`, `pnpm licenses:check`, the parity check and the private data scan pass.
 - The full test suite ran in two shards: 9,037 tests, 9,023 passed, 0 failed, 14 skipped by the suite itself.
+- The server-mode tests ran in two shards: 3,695 tests, 3,682 passed, 0 failed, 13 skipped. `scripts/smoke-server.sh` passes.
 
 ## Not covered
 
